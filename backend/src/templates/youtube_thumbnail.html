@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+  body {
+    width: 1280px; height: 720px;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #1e1b4b 100%);
+    color: white;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    overflow: hidden;
+    position: relative;
+  }
+  .overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+  }
+  .content { position: relative; z-index: 1; }
+  .gs-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 8px 24px; border-radius: 8px;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .title {
+    font-size: 64px; font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    max-width: 900px;
+  }
+  .subtitle {
+    font-size: 28px; font-weight: 400;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  .brand-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.6);
+    padding: 16px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1;
+  }
+  .brand { font-size: 24px; font-weight: 700; color: #60a5fa; }
+  .upsc-tag { font-size: 20px; color: #fbbf24; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="content">
+    {% if gs_paper %}
+    <div class="gs-badge">{{ gs_paper }}</div>
+    {% endif %}
+    <div class="title">{{ title }}</div>
+    {% if subtitle %}
+    <div class="subtitle">{{ subtitle }}</div>
+    {% endif %}
+  </div>
+  <div class="brand-bar">
+    <div class="brand">SAMBODH IAS</div>
+    <div class="upsc-tag">UPSC Current Affairs</div>
+  </div>
+</body>
+</html>
